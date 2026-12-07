@@ -1,3 +1,5 @@
+gcloud compute ssh dsk --zone=aint-sout-1
+# to start vm instance 
 # GCP UBUNTU – NGINX INSTALLATION COMPLETE PRACTICAL
 
 ## 1. Connect to GCP Ubuntu VM
