@@ -1,0 +1,164 @@
+# GCP UBUNTU – NGINX INSTALLATION COMPLETE PRACTICAL
+
+## 1. Connect to GCP Ubuntu VM
+```bash
+whoami
+cat /etc/os-release
+hostname -I
+```
+
+## 2. Switch to root user
+```bash
+sudo -i
+whoami
+```
+
+## 3. Update Ubuntu packages
+```bash
+apt update
+apt upgrade -y
+```
+
+## 4. Install Nginx
+```bash
+apt install nginx -y
+nginx -v
+```
+
+## 5. Start and enable Nginx
+```bash
+systemctl start nginx
+systemctl enable nginx
+systemctl status nginx
+```
+
+## 6. Check Nginx process
+```bash
+ps aux | grep nginx
+```
+
+## 7. Check port 80
+```bash
+ss -tulnp | grep :80
+```
+
+## 8. Test Nginx locally
+```bash
+curl http://localhost
+curl -I http://localhost
+```
+
+## 9. Check Ubuntu firewall
+```bash
+ufw status
+```
+If UFW is installed and active:
+```bash
+ufw allow 80/tcp
+ufw reload
+```
+
+## 10. GCP Firewall Configuration
+GCP Console → VPC Network → Firewall → Create Firewall Rule
+
+- Name: allow-nginx-http
+- Direction: Ingress
+- Action: Allow
+- Targets: Apply to all
+- Source IPv4 ranges: 0.0.0.0/0
+- Protocol: TCP
+- Port: 80
+
+## 11. Get External IP
+```bash
+curl -4 ifconfig.me
+```
+
+## 12. Access Nginx in browser
+```text
+http://YOUR_EXTERNAL_IP
+```
+
+## 13. Go to website directory
+```bash
+cd /var/www/html
+ls -l
+```
+
+## 14. Create HTML webpage
+```bash
+nano index.html
+```
+
+Paste:
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GCP DevOps Project</title>
+</head>
+<body>
+    <h1>Welcome to GCP DevOps!</h1>
+    <h2>Nginx Server Successfully Deployed</h2>
+    <p>Cloud: Google Cloud Platform</p>
+    <p>OS: Ubuntu Linux</p>
+    <p>Web Server: Nginx</p>
+    <p>Engineer: Sravan Kumar</p>
+</body>
+</html>
+```
+
+Save: CTRL + O → Enter → CTRL + X
+
+## 15. Check Nginx configuration
+```bash
+nginx -t
+```
+
+## 16. Restart Nginx
+```bash
+systemctl restart nginx
+systemctl status nginx
+```
+
+## 17. Check website response
+```bash
+curl http://localhost
+curl -I http://localhost
+```
+
+## 18. Check Nginx logs
+```bash
+tail -f /var/log/nginx/access.log
+tail -f /var/log/nginx/error.log
+```
+
+## 19. Important Nginx service commands
+```bash
+systemctl start nginx
+systemctl stop nginx
+systemctl restart nginx
+systemctl reload nginx
+systemctl status nginx
+systemctl enable nginx
+systemctl disable nginx
+nginx -v
+nginx -t
+```
+
+## 20. Important Nginx directories
+```text
+/var/www/html/                  Website files
+/etc/nginx/                     Main configuration
+/etc/nginx/sites-available/     Available websites
+/etc/nginx/sites-enabled/       Enabled websites
+/var/log/nginx/                 Log files
+/var/log/nginx/access.log       Access logs
+/var/log/nginx/error.log        Error logs
+```
+
+## COMPLETE PROJECT FLOW
+
+Create GCP VM → Connect SSH → Switch root → Update Ubuntu → Install Nginx → Start Nginx → Enable Nginx → Check status → Check port 80 → Configure GCP firewall → Get External IP → Open browser → Deploy HTML webpage → Test website.
+
+**Project Status: Nginx successfully installed and accessible through GCP External IP.**
